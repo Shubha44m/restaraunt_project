@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.name }} - TastyBites{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <img src="{% if item.image %}{{ item.image.url }}{% else %}/static/images/default-food.jpg{% endif %}" 
+             alt="{{ item.name }}" class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-6">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'menu:menu_list' %}">Menu</a></li>
+                <li class="breadcrumb-item active">{{ item.name }}</li>
+            </ol>
+        </nav>
+
+        <h1 class="mb-3">{{ item.name }}</h1>
+        <p class="lead text-muted mb-4">{{ item.description }}</p>
+        
+        <div class="mb-4">
+            {% if item.is_vegetarian %}
+            <span class="badge bg-success me-2"><i class="fas fa-leaf"></i> Vegetarian</span>
+            {% endif %}
+            {% if item.is_spicy %}
+            <span class="badge bg-danger me-2"><i class="fas fa-pepper-hot"></i> Spicy</span>
+            {% endif %}
+            <span class="badge bg-info"><i class="fas fa-clock"></i> {{ item.preparation_time }}min</span>
+        </div>
+        
+        <div class="mb-4">
+            <h2 class="text-primary">${{ item.price }}</h2>
+            <small class="text-muted">Price includes all taxes</small>
+        </div>
+        
+        <div class="mb-4">
+            <div class="row">
+                <div class="col-auto">
+                    <label class="form-label fw-bold">Quantity:</label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-select" id="quantity">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2 d-md-flex mb-4">
+            <button class="btn btn-primary btn-lg me-md-2">
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+            <button class="btn btn-outline-success btn-lg">
+                <i class="fas fa-bolt"></i> Order Now
+            </button>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-info-circle"></i> Item Details</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Category:</strong> {{ item.category.name }}</li>
+                    <li><strong>Preparation Time:</strong> {{ item.preparation_time }} minutes</li>
+                    <li><strong>Availability:</strong> 
+                        {% if item.is_available %}
+                        <span class="text-success">Available</span>
+                        {% else %}
+                        <span class="text-danger">Out of Stock</span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Items Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="mb-4">You Might Also Like</h3>
+        <div class="row">
+            <!-- This would typically show related items from the same category -->
+            <div class="col-12 text-center">
+                <p class="text-muted">Explore more delicious items from our <a href="{% url 'menu:menu_list' %}">full menu</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

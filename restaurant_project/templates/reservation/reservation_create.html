@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Book a Table - TastyBites{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Book a Table</h1>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.reservation_date.label_tag }}
+                            {{ form.reservation_date }}
+                            {% if form.reservation_date.errors %}
+                                <div class="text-danger">{{ form.reservation_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.reservation_time.label_tag }}
+                            {{ form.reservation_time }}
+                            {% if form.reservation_time.errors %}
+                                <div class="text-danger">{{ form.reservation_time.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.number_of_guests.label_tag }}
+                            {{ form.number_of_guests }}
+                            {% if form.number_of_guests.errors %}
+                                <div class="text-danger">{{ form.number_of_guests.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Table Type</label>
+                            <p class="form-text text-muted">Table will be assigned automatically based on availability</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.special_requests.label_tag }}
+                        {{ form.special_requests }}
+                        {% if form.special_requests.errors %}
+                            <div class="text-danger">{{ form.special_requests.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-check"></i> Book Table
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Restaurant Info -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5><i class="fas fa-clock text-primary"></i> Opening Hours</h5>
+                        <ul class="list-unstyled">
+                            <li>Monday - Friday: 11:00 AM - 10:00 PM</li>
+                            <li>Saturday - Sunday: 10:00 AM - 11:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5><i class="fas fa-info-circle text-primary"></i> Reservation Policy</h5>
+                        <ul class="list-unstyled">
+                            <li>• Reservations held for 15 minutes</li>
+                            <li>• Cancel 2 hours before for no charge</li>
+                            <li>• Large groups please call in advance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

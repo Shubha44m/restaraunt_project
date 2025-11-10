@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to TastyBites{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 rounded mb-5 text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Welcome to TastyBites</h1>
+        <p class="lead mb-4">Experience the finest cuisine in town with our delicious food and exceptional service</p>
+        <div class="mt-4">
+            <a href="{% url 'menu:menu_list' %}" class="btn btn-light btn-lg me-3">
+                <i class="fas fa-utensils"></i> Order Now
+            </a>
+            <a href="{% url 'reservations:reservation_create' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-calendar-alt"></i> Book a Table
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section mb-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="feature-item p-4 border rounded shadow-sm">
+                <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                <h4>Fast Delivery</h4>
+                <p class="text-muted">Get your favorite food delivered in 30 minutes or less</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-item p-4 border rounded shadow-sm">
+                <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                <h4>Dine In</h4>
+                <p class="text-muted">Enjoy our cozy ambiance and excellent service</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-item p-4 border rounded shadow-sm">
+                <i class="fas fa-medal fa-3x text-primary mb-3"></i>
+                <h4>Quality Food</h4>
+                <p class="text-muted">Fresh ingredients and authentic recipes</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Special Offers -->
+<section class="special-offers mb-5">
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h2 class="text-primary">Today's Special</h2>
+            <p class="lead">Check out our exclusive offers</p>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-danger">20% OFF</h5>
+                    <p class="card-text">On your first online order</p>
+                    <small class="text-muted">Use code: WELCOME20</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-success">Free Delivery</h5>
+                    <p class="card-text">On orders above $25</p>
+                    <small class="text-muted">Valid until month end</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}My Reservations - TastyBites{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h1 class="mb-4">My Reservations</h1>
+
+        {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if user_reservations %}
+        <div class="row">
+            {% for reservation in user_reservations %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Reservation #{{ reservation.id }}</h5>
+                        <p class="card-text">
+                            <strong>Date:</strong> {{ reservation.reservation_date|date:"F j, Y" }}<br>
+                            <strong>Time:</strong> {{ reservation.reservation_time|time:"g:i A" }}<br>
+                            <strong>Table:</strong> {{ reservation.table.number }} ({{ reservation.table.table_type }})<br>
+                            <strong>Guests:</strong> {{ reservation.number_of_guests }}<br>
+                            <strong>Duration:</strong> {{ reservation.duration }} hour{{ reservation.duration|pluralize }}<br>
+                            {% if reservation.special_requests %}
+                            <strong>Special Requests:</strong> {{ reservation.special_requests }}
+                            {% endif %}
+                        </p>
+                        <small class="text-muted">Created on {{ reservation.created_at|date:"M j, Y g:i A" }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center">
+            <p class="lead">You don't have any reservations yet.</p>
+            <a href="{% url 'reservations:reservation_create' %}" class="btn btn-primary">Make a Reservation</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
