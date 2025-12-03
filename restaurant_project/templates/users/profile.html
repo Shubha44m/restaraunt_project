@@ -25,18 +25,35 @@
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Username</label>
-                            <input type="text" class="form-control" value="{{ user.username }}" readonly>
+                            {{ user_form.username.label_tag }}
+                            {{ user_form.username }}
+                            {% if user_form.username.errors %}
+                            <div class="text-danger">{{ user_form.username.errors }}</div>
+                            {% endif %}
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" class="form-control" value="{{ user.email }}" readonly>
+                            {{ user_form.email.label_tag }}
+                            {{ user_form.email }}
+                            {% if user_form.email.errors %}
+                            <div class="text-danger">{{ user_form.email.errors }}</div>
+                            {% endif %}
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Phone Number</label>
-                        <input type="text" class="form-control" value="{{ user.phone_number }}" readonly>
+                        {{ user_form.phone_number.label_tag }}
+                        {{ user_form.phone_number }}
+                        {% if user_form.phone_number.errors %}
+                        <div class="text-danger">{{ user_form.phone_number.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ user_form.address.label_tag }}
+                        {{ user_form.address }}
+                        {% if user_form.address.errors %}
+                        <div class="text-danger">{{ user_form.address.errors }}</div>
+                        {% endif %}
                     </div>
 
                     <div class="mb-3">

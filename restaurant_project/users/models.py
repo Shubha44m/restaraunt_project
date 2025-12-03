@@ -4,6 +4,8 @@ from django.db import models
 class CustomUser(AbstractUser):
     phone_number = models.CharField(max_length=15, blank=True)
     address = models.TextField(blank=True)
+    otp = models.CharField(max_length=6, blank=True, null=True)
+    otp_created_at = models.DateTimeField(blank=True, null=True)
     
     def __str__(self):
         return self.email

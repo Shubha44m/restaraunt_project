@@ -27,14 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
         reservationDate.value = tomorrow.toISOString().split('T')[0];
     }
 
-    // Add to cart functionality
-    const addToCartButtons = document.querySelectorAll('.btn-outline-success');
-    addToCartButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const itemName = this.closest('.card').querySelector('.card-title').textContent;
-            showToast(`${itemName} added to cart!`);
-        });
-    });
+    // Add to cart functionality - removed since now using links
 
     // Toast notification function
     function showToast(message) {

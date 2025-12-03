@@ -57,4 +57,4 @@ def reservation_create(request):
         'user_reservations': user_reservations,
     }
 
-    return render(request, 'reservation/reservation_create.html', context)
+    return render(request, 'reservations/reservation_create.html', context)
